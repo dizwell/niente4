@@ -32,20 +32,20 @@ if [[ "$1" == "database" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "" ) source "$CONFDIR/bin/nencreatedb.sh"; nmenuoptions database ;;
-    1 ) source "$CONFDIR/bin/nencreatedb.sh"; nmenuoptions database ;;
-    2 ) pick_scan_folder && source "$CONFDIR/bin/nennukedb.sh" quiet && source "$CONFDIR/bin/nenrefreshdb.sh"; nmenuoptions database;;   # Choose the folder first; no reload if the wipe is declined
-    3 ) pick_scan_folder && source "$CONFDIR/bin/nenrefreshdb.sh"; nmenuoptions database;;   # Choose the folder first (as Giocoso)
-    4 ) source "$CONFDIR/bin/nennukedb.sh" verbose; nmenuoptions database;;
-    D|d ) clear; nmenuoptions database;;
-    I|i ) clear; nmenuoptions integrity;;
-    R|r ) clear; nmenuoptions reporting;;
-    A|a ) clear; nmenuoptions administration;;
-    Q|q ) clear; nmenuoptions quit;;
-    C|c ) source "$CONFDIR/bin/nennodb.sh" database; nmenuoptions database;;
+   "" ) source "$CONFDIR/bin/nencreatedb.sh"; { MENUNEXT=database; break; } ;;
+    1 ) source "$CONFDIR/bin/nencreatedb.sh"; { MENUNEXT=database; break; } ;;
+    2 ) pick_scan_folder && source "$CONFDIR/bin/nennukedb.sh" quiet && source "$CONFDIR/bin/nenrefreshdb.sh"; { MENUNEXT=database; break; };;   # Choose the folder first; no reload if the wipe is declined
+    3 ) pick_scan_folder && source "$CONFDIR/bin/nenrefreshdb.sh"; { MENUNEXT=database; break; };;   # Choose the folder first (as Giocoso)
+    4 ) source "$CONFDIR/bin/nennukedb.sh" verbose; { MENUNEXT=database; break; };;
+    D|d ) clear; { MENUNEXT=database; break; };;
+    I|i ) clear; { MENUNEXT=integrity; break; };;
+    R|r ) clear; { MENUNEXT=reporting; break; };;
+    A|a ) clear; { MENUNEXT=administration; break; };;
+    Q|q ) clear; { MENUNEXT=quit; break; };;
+    C|c ) source "$CONFDIR/bin/nennodb.sh" database; { MENUNEXT=database; break; };;
     X|x ) exit_program ;;
-    '[D') nmenuoptions quit;;
-    '[C') nmenuoptions integrity;;
+    '[D') { MENUNEXT=quit; break; };;
+    '[C') { MENUNEXT=integrity; break; };;
     * ) A=1;;
   esac
   done
@@ -77,23 +77,23 @@ elif [[ "$1" == "integrity" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "" ) source "$CONFDIR/bin/nenintegrity.sh" full; nmenuoptions integrity;;
-    1 ) source "$CONFDIR/bin/nenintegrity.sh" full; nmenuoptions integrity;;
-    2 ) source "$CONFDIR/bin/nenintegrity.sh" diff; nmenuoptions integrity;;
-    3 ) source "$CONFDIR/bin/nenintegrity.sh" logic; nmenuoptions integrity;;
-    4 ) source "$CONFDIR/bin/nenartscan.sh" full; nmenuoptions integrity;;
-    5 ) source "$CONFDIR/bin/nenartscan.sh" diff; nmenuoptions integrity;;
-    6 ) source "$CONFDIR/bin/nenvolchk.sh" full; nmenuoptions integrity;;
-    7 ) source "$CONFDIR/bin/nenvolchk.sh" partial; nmenuoptions integrity;;
-    D|d ) clear; nmenuoptions database;;
-    I|i ) clear; nmenuoptions integrity;;
-    R|r ) clear; nmenuoptions reporting;;
-    A|a ) clear; nmenuoptions administration;;
-    Q|q ) clear; nmenuoptions quit;;
-    C|c ) source "$CONFDIR/bin/nennodb.sh" database; nmenuoptions integrity;;
+   "" ) source "$CONFDIR/bin/nenintegrity.sh" full; { MENUNEXT=integrity; break; };;
+    1 ) source "$CONFDIR/bin/nenintegrity.sh" full; { MENUNEXT=integrity; break; };;
+    2 ) source "$CONFDIR/bin/nenintegrity.sh" diff; { MENUNEXT=integrity; break; };;
+    3 ) source "$CONFDIR/bin/nenintegrity.sh" logic; { MENUNEXT=integrity; break; };;
+    4 ) source "$CONFDIR/bin/nenartscan.sh" full; { MENUNEXT=integrity; break; };;
+    5 ) source "$CONFDIR/bin/nenartscan.sh" diff; { MENUNEXT=integrity; break; };;
+    6 ) source "$CONFDIR/bin/nenvolchk.sh" full; { MENUNEXT=integrity; break; };;
+    7 ) source "$CONFDIR/bin/nenvolchk.sh" partial; { MENUNEXT=integrity; break; };;
+    D|d ) clear; { MENUNEXT=database; break; };;
+    I|i ) clear; { MENUNEXT=integrity; break; };;
+    R|r ) clear; { MENUNEXT=reporting; break; };;
+    A|a ) clear; { MENUNEXT=administration; break; };;
+    Q|q ) clear; { MENUNEXT=quit; break; };;
+    C|c ) source "$CONFDIR/bin/nennodb.sh" database; { MENUNEXT=integrity; break; };;
     X|x ) exit_program ;;
-    '[D') nmenuoptions database;;
-    '[C') nmenuoptions reporting;;
+    '[D') { MENUNEXT=database; break; };;
+    '[C') { MENUNEXT=reporting; break; };;
     * ) A=1;;
   esac
   done
@@ -122,20 +122,20 @@ elif [[ "$1" == "reporting" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "" ) source "$CONFDIR/bin/nsubmenuoptions.sh" general;;
-    1 ) source "$CONFDIR/bin/nsubmenuoptions.sh" general;;
-    2 ) source "$CONFDIR/bin/nsubmenuoptions.sh" logical;;
-    3 ) source "$CONFDIR/bin/nsubmenuoptions.sh" other;;
-    4 ) source "$CONFDIR/bin/nsubmenuoptions.sh" advsql;;
-    D|d ) clear; nmenuoptions database;;
-    I|i ) clear; nmenuoptions integrity;;
-    R|r ) clear; nmenuoptions reporting;;
-    A|a ) clear; nmenuoptions administration;;
-    Q|q ) clear; nmenuoptions quit;;
-    C|c ) source "$CONFDIR/bin/nennodb.sh" database; nmenuoptions reporting;;
+   "" ) { MENUNEXT=sub:general; break; };;
+    1 ) { MENUNEXT=sub:general; break; };;
+    2 ) { MENUNEXT=sub:logical; break; };;
+    3 ) { MENUNEXT=sub:other; break; };;
+    4 ) { MENUNEXT=sub:advsql; break; };;
+    D|d ) clear; { MENUNEXT=database; break; };;
+    I|i ) clear; { MENUNEXT=integrity; break; };;
+    R|r ) clear; { MENUNEXT=reporting; break; };;
+    A|a ) clear; { MENUNEXT=administration; break; };;
+    Q|q ) clear; { MENUNEXT=quit; break; };;
+    C|c ) source "$CONFDIR/bin/nennodb.sh" database; { MENUNEXT=reporting; break; };;
     X|x ) exit_program ;;
-    '[D') nmenuoptions integrity;;
-    '[C') nmenuoptions administration;;
+    '[D') { MENUNEXT=integrity; break; };;
+    '[C') { MENUNEXT=administration; break; };;
     * ) A=1;;
   esac
   done
@@ -165,8 +165,8 @@ elif [[ "$1" == "administration" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "" ) clear; source "$CONFDIR/bin/nenconf.sh"; nmenuoptions administration ;;
-    1 ) clear; source "$CONFDIR/bin/nenconf.sh"; nmenuoptions administration ;;
+   "" ) clear; source "$CONFDIR/bin/nenconf.sh"; { MENUNEXT=administration; break; } ;;
+    1 ) clear; source "$CONFDIR/bin/nenconf.sh"; { MENUNEXT=administration; break; } ;;
     2 ) if [[ ! -d "$CONFDIR/tmp" ]]; then mkdir -p "$CONFDIR/tmp"; fi
         # As Giocoso and Semplice: fetched from main (the release), trying up to five times; only a non-empty file counts
         if [[ ! -s "$CONFDIR/tmp/license.txt" ]]; then
@@ -186,20 +186,20 @@ elif [[ "$1" == "administration" ]]; then
           rm -f "$CONFDIR/tmp/license.txt"
           dialog --backtitle "Niente GPL v2 Software Licence" --msgbox "\nThe licence text could not be downloaded. Please check your internet connection and try again." 9 70
         fi
-        nmenuoptions administration ;;
-    3 ) clear; source "$CONFDIR/bin/nenlogdel.sh"; nmenuoptions administration ;;
-    4 ) clear; source "$CONFDIR/bin/nencolour.sh"; nmenuoptions administration;;
-    5 ) check_new_version; nmenuoptions administration;;
+        { MENUNEXT=administration; break; } ;;
+    3 ) clear; source "$CONFDIR/bin/nenlogdel.sh"; { MENUNEXT=administration; break; } ;;
+    4 ) clear; source "$CONFDIR/bin/nencolour.sh"; { MENUNEXT=administration; break; };;
+    5 ) check_new_version; { MENUNEXT=administration; break; };;
 
-    D|d ) clear; nmenuoptions database;;
-    I|i ) clear; nmenuoptions integrity;;
-    R|r ) clear; nmenuoptions reporting;;
-    A|a ) clear; nmenuoptions administration;;
-    Q|q ) clear; nmenuoptions quit;;
-    C|c ) source "$CONFDIR/bin/nennodb.sh" database; nmenuoptions administration;;
+    D|d ) clear; { MENUNEXT=database; break; };;
+    I|i ) clear; { MENUNEXT=integrity; break; };;
+    R|r ) clear; { MENUNEXT=reporting; break; };;
+    A|a ) clear; { MENUNEXT=administration; break; };;
+    Q|q ) clear; { MENUNEXT=quit; break; };;
+    C|c ) source "$CONFDIR/bin/nennodb.sh" database; { MENUNEXT=administration; break; };;
     X|x ) exit_program ;;
-    '[D') nmenuoptions reporting;;
-    '[C') nmenuoptions quit;;
+    '[D') { MENUNEXT=reporting; break; };;
+    '[C') { MENUNEXT=quit; break; };;
     * ) A=1;;
   esac
   done
@@ -225,14 +225,14 @@ elif [[ "$1" == "quit" ]]; then
   case $option in
     ""  ) exit_program ;;
     1   ) exit_program ;;
-    D|d ) clear; nmenuoptions database;;
-    I|i ) clear; nmenuoptions integrity;;
-    R|r ) clear; nmenuoptions reporting;;
-    A|a ) clear; nmenuoptions administration;;
-    Q|q ) clear; nmenuoptions quit;;
+    D|d ) clear; { MENUNEXT=database; break; };;
+    I|i ) clear; { MENUNEXT=integrity; break; };;
+    R|r ) clear; { MENUNEXT=reporting; break; };;
+    A|a ) clear; { MENUNEXT=administration; break; };;
+    Q|q ) clear; { MENUNEXT=quit; break; };;
     X|x ) exit_program ;;
-    '[D') nmenuoptions administration;;
-    '[C') nmenuoptions database;;
+    '[D') { MENUNEXT=administration; break; };;
+    '[C') { MENUNEXT=database; break; };;
     * ) A=1;;
   esac
   done

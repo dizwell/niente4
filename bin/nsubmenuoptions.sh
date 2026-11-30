@@ -31,18 +31,18 @@ if [[ "$1" == "general" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "") source "$CONFDIR/bin/nenreports.sh" aggsts ;;
-    1) source "$CONFDIR/bin/nenreports.sh" aggsts ;;
-    2) source "$CONFDIR/bin/nenreports.sh" phys ;;
-    3) source "$CONFDIR/bin/nenreports.sh" nya ;;
-    4) source "$CONFDIR/bin/nenreports.sh" nulltg ;;
-    '[D') nsubmenuoptions advsql;;
-    '[C') nsubmenuoptions logical;;
-    G|g ) clear; nsubmenuoptions general;;
-    L|l ) clear; nsubmenuoptions logical;;
-    O|o ) clear; nsubmenuoptions other;;
-    A|a ) clear; nsubmenuoptions advsql;;
-    M|m ) clear; nmenuoptions reporting;;
+   "") source "$CONFDIR/bin/nenreports.sh" aggsts; { MENUNEXT=sub:general; break; } ;;
+    1) source "$CONFDIR/bin/nenreports.sh" aggsts; { MENUNEXT=sub:general; break; } ;;
+    2) source "$CONFDIR/bin/nenreports.sh" phys; { MENUNEXT=sub:general; break; } ;;
+    3) source "$CONFDIR/bin/nenreports.sh" nya; { MENUNEXT=sub:general; break; } ;;
+    4) source "$CONFDIR/bin/nenreports.sh" nulltg; { MENUNEXT=sub:general; break; } ;;
+    '[D') { MENUNEXT=sub:advsql; break; };;
+    '[C') { MENUNEXT=sub:logical; break; };;
+    G|g ) clear; { MENUNEXT=sub:general; break; };;
+    L|l ) clear; { MENUNEXT=sub:logical; break; };;
+    O|o ) clear; { MENUNEXT=sub:other; break; };;
+    A|a ) clear; { MENUNEXT=sub:advsql; break; };;
+    M|m ) clear; { MENUNEXT=reporting; break; };;
     * ) A=1;;
   esac
   done
@@ -71,20 +71,20 @@ elif [[ "$1" == "logical" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "") source "$CONFDIR/bin/nenreports.sh" dates ;;
-    1) source "$CONFDIR/bin/nenreports.sh" dates ;;
-    2) source "$CONFDIR/bin/nenreports.sh" track ;;
-    3) source "$CONFDIR/bin/nenreports.sh" comper ;;
-    4) source "$CONFDIR/bin/nenreports.sh" albper ;;
-    5) source "$CONFDIR/bin/nenreports.sh" artcom ;;
-    6) source "$CONFDIR/bin/nenreports.sh" bits ;;
-    '[D') nsubmenuoptions general;;
-    '[C') nsubmenuoptions other;;
-    G|g ) clear; nsubmenuoptions general;;
-    L|l ) clear; nsubmenuoptions logical;;
-    O|o ) clear; nsubmenuoptions other;;
-    A|a ) clear; nsubmenuoptions advsql;;
-    M|m ) clear; nmenuoptions reporting;;
+   "") source "$CONFDIR/bin/nenreports.sh" dates; { MENUNEXT=sub:logical; break; } ;;
+    1) source "$CONFDIR/bin/nenreports.sh" dates; { MENUNEXT=sub:logical; break; } ;;
+    2) source "$CONFDIR/bin/nenreports.sh" track; { MENUNEXT=sub:logical; break; } ;;
+    3) source "$CONFDIR/bin/nenreports.sh" comper; { MENUNEXT=sub:logical; break; } ;;
+    4) source "$CONFDIR/bin/nenreports.sh" albper; { MENUNEXT=sub:logical; break; } ;;
+    5) source "$CONFDIR/bin/nenreports.sh" artcom; { MENUNEXT=sub:logical; break; } ;;
+    6) source "$CONFDIR/bin/nenreports.sh" bits; { MENUNEXT=sub:logical; break; } ;;
+    '[D') { MENUNEXT=sub:general; break; };;
+    '[C') { MENUNEXT=sub:other; break; };;
+    G|g ) clear; { MENUNEXT=sub:general; break; };;
+    L|l ) clear; { MENUNEXT=sub:logical; break; };;
+    O|o ) clear; { MENUNEXT=sub:other; break; };;
+    A|a ) clear; { MENUNEXT=sub:advsql; break; };;
+    M|m ) clear; { MENUNEXT=reporting; break; };;
     * ) A=1;;
   esac
   done
@@ -114,21 +114,21 @@ elif [[ "$1" == "other" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "") source "$CONFDIR/bin/nenreports.sh" badart ;;
-    1) source "$CONFDIR/bin/nenreports.sh" badart ;;
-    2) source "$CONFDIR/bin/nenreports.sh" maxv ;;
-    3) source "$CONFDIR/bin/nenreports.sh" replay ;;
-    4) source "$CONFDIR/bin/nenreports.sh" namebt ;;
-    5) source "$CONFDIR/bin/nenreports.sh" multtk ;;
-    6) source "$CONFDIR/bin/nenreports.sh" dupes ;;
-    7) source "$CONFDIR/bin/nenreports.sh" ops ;;
-    '[D') nsubmenuoptions logical;;
-    '[C') nsubmenuoptions advsql;;
-    G|g ) clear; nsubmenuoptions general;;
-    L|l ) clear; nsubmenuoptions logical;;
-    O|o ) clear; nsubmenuoptions other;;
-    A|a ) clear; nsubmenuoptions advsql;;
-    M|m ) clear; nmenuoptions reporting;;
+   "") source "$CONFDIR/bin/nenreports.sh" badart; { MENUNEXT=sub:other; break; } ;;
+    1) source "$CONFDIR/bin/nenreports.sh" badart; { MENUNEXT=sub:other; break; } ;;
+    2) source "$CONFDIR/bin/nenreports.sh" maxv; { MENUNEXT=sub:other; break; } ;;
+    3) source "$CONFDIR/bin/nenreports.sh" replay; { MENUNEXT=sub:other; break; } ;;
+    4) source "$CONFDIR/bin/nenreports.sh" namebt; { MENUNEXT=sub:other; break; } ;;
+    5) source "$CONFDIR/bin/nenreports.sh" multtk; { MENUNEXT=sub:other; break; } ;;
+    6) source "$CONFDIR/bin/nenreports.sh" dupes; { MENUNEXT=sub:other; break; } ;;
+    7) source "$CONFDIR/bin/nenreports.sh" ops; { MENUNEXT=sub:other; break; } ;;
+    '[D') { MENUNEXT=sub:logical; break; };;
+    '[C') { MENUNEXT=sub:advsql; break; };;
+    G|g ) clear; { MENUNEXT=sub:general; break; };;
+    L|l ) clear; { MENUNEXT=sub:logical; break; };;
+    O|o ) clear; { MENUNEXT=sub:other; break; };;
+    A|a ) clear; { MENUNEXT=sub:advsql; break; };;
+    M|m ) clear; { MENUNEXT=reporting; break; };;
     * ) A=1;;
   esac
   done
@@ -155,17 +155,17 @@ elif [[ "$1" == "advsql" ]]; then
     read -rsn2 option
   fi
   case $option in
-   "") source "$CONFDIR/bin/nenreports.sh" advsql ;;
-    1) source "$CONFDIR/bin/nenreports.sh" advsql ;;
-    2) open_dbbrowser; clear; nsubmenuoptions advsql ;;
-    3) open_dbeaver; clear; nsubmenuoptions advsql ;;
-    '[D') nsubmenuoptions other;;
-    '[C') nsubmenuoptions general;;
-    G|g ) clear; nsubmenuoptions general;;
-    L|l ) clear; nsubmenuoptions logical;;
-    O|o ) clear; nsubmenuoptions other;;
-    A|a ) clear; nsubmenuoptions advsql;;
-    M|m ) clear; nmenuoptions reporting;;
+   "") source "$CONFDIR/bin/nenreports.sh" advsql; { MENUNEXT=sub:advsql; break; } ;;
+    1) source "$CONFDIR/bin/nenreports.sh" advsql; { MENUNEXT=sub:advsql; break; } ;;
+    2) open_dbbrowser; clear; { MENUNEXT=sub:advsql; break; } ;;
+    3) open_dbeaver; clear; { MENUNEXT=sub:advsql; break; } ;;
+    '[D') { MENUNEXT=sub:other; break; };;
+    '[C') { MENUNEXT=sub:general; break; };;
+    G|g ) clear; { MENUNEXT=sub:general; break; };;
+    L|l ) clear; { MENUNEXT=sub:logical; break; };;
+    O|o ) clear; { MENUNEXT=sub:other; break; };;
+    A|a ) clear; { MENUNEXT=sub:advsql; break; };;
+    M|m ) clear; { MENUNEXT=reporting; break; };;
     * ) A=1;;
   esac
   done

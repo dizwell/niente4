@@ -188,16 +188,24 @@ function ctrl_c() {
   exit_program
 }
 
+# The menus run as one loop, not by calling themselves: a menu choice sets MENUNEXT to the menu to show next and leaves
+# its own loop, and this loop then draws that menu. So however long Niente runs, the menus never nest inside each other.
+# The Reporting sub-menus are named "sub:general", "sub:logical" and so on. Leaving a menu without setting MENUNEXT ends the loop.
 function nmenuoptions {
-tput civis
-source "$CONFDIR/bin/nmenudraw.sh"
-source "$CONFDIR/bin/nmenuoptions.sh"
-}
-
-function nsubmenuoptions {
-tput civis; clear
-source "$CONFDIR/bin/nmenudraw.sh"
-source "$CONFDIR/bin/nsubmenuoptions.sh"
+local _nmenu="$1"
+while true; do
+  MENUNEXT=""
+  tput civis
+  if [[ $_nmenu == sub:* ]]; then
+    clear
+    source "$CONFDIR/bin/nsubmenuoptions.sh" "${_nmenu#sub:}"     # Draws its own frame
+  else
+    source "$CONFDIR/bin/nmenudraw.sh" "$_nmenu"
+    source "$CONFDIR/bin/nmenuoptions.sh" "$_nmenu"
+  fi
+  [[ -z $MENUNEXT ]] && break
+  _nmenu=$MENUNEXT
+done
 }
 
 function menu_display {

@@ -453,13 +453,13 @@ output_report
 function main {
 REPORT_TYPE=$1
 case $REPORT_TYPE in
-  badart) report_art; nsubmenuoptions other;;
-  maxv  ) report_maxv; nsubmenuoptions other;;
-  replay) report_replaygain; nsubmenuoptions other;;
-  namebt) report_nosample; nsubmenuoptions other;;
-  multtk) report_multitrack; nsubmenuoptions other;;
-  dupes ) report_dupes; nsubmenuoptions other;;
-  ops   ) report_ops; nsubmenuoptions other;; 
+  badart) report_art;;
+  maxv  ) report_maxv;;
+  replay) report_replaygain;;
+  namebt) report_nosample;;
+  multtk) report_multitrack;;
+  dupes ) report_dupes;;
+  ops   ) report_ops;; 
 esac
  }
 

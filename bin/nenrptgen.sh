@@ -311,10 +311,10 @@ fi
 function main {
 REPORT_TYPE=$1
 case $REPORT_TYPE in
-  aggsts) report_aggstats; nsubmenuoptions general;;
-  phys  ) report_physical; nsubmenuoptions general;;
-  nya   ) report_notanalysed; nsubmenuoptions general;;
-  nulltg) report_blanktags; nsubmenuoptions general;;
+  aggsts) report_aggstats;;
+  phys  ) report_physical;;
+  nya   ) report_notanalysed;;
+  nulltg) report_blanktags;;
 esac
  }
 

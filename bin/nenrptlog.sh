@@ -403,12 +403,12 @@ fi
 function main {
 REPORT_TYPE=$1
 case $REPORT_TYPE in
-  dates ) report_baddates; nsubmenuoptions logical;;
-  track ) report_badtracks; nsubmenuoptions logical;;
-  percom) report_percomm; nsubmenuoptions logical;;
-  peralb) report_peralb; nsubmenuoptions logical;;
-  artcom) report_artcom; nsubmenuoptions logical;;
-  badbit) report_badbits; nsubmenuoptions logical;;
+  dates ) report_baddates;;
+  track ) report_badtracks;;
+  percom) report_percomm;;
+  peralb) report_peralb;;
+  artcom) report_artcom;;
+  badbit) report_badbits;;
 esac
  }
 
