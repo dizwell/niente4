@@ -589,6 +589,16 @@ local schemes = wezterm.get_builtin_color_schemes()
 if not schemes[config.color_scheme] then
   config.color_scheme = "Wild Cherry (Gogh)"
 end
+-- A teal-cyan cursor, so it shows against dialog's pink highlight: Wild Cherry's own cursor is magenta
+local cursorscheme = schemes[config.color_scheme]
+cursorscheme.cursor_bg = '#00B8C8'
+cursorscheme.cursor_border = '#00B8C8'
+cursorscheme.cursor_fg = 'black'
+-- The scheme is named through a variable: saving the configuration rewrites every config.color_scheme = '...' line
+-- with the chosen theme, and a quoted name here would be overwritten, switching the cursor colour off again
+local cursorname = 'Niente'
+config.color_schemes = { [cursorname] = cursorscheme }
+config.color_scheme = cursorname
 return config
 EOF
   # Under WSL (Linux on Windows), WezTerm needs the WebGpu front end, no Wayland switch and no title bar
