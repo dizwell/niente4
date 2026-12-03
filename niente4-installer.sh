@@ -502,6 +502,20 @@ if [[ "$response" == [Yy]* ]]; then
   sudo rm -f "$BINDIR/niente4.sh" "$BINDIR/niente" 2>/dev/null
   sudo ln -s "$NEWCONF/niente4.sh" "$BINDIR/niente4.sh"
   sudo ln -s "$NEWCONF/niente4.sh" "$BINDIR/niente"
+  # Under WSL (Linux on Windows), 'niente' opens the program in its own WezTerm window, with its WezTerm settings, and hands
+  # the prompt straight back. 'niente4.sh' still runs it in the current terminal (Windows Terminal, for example)
+  if grep -qi microsoft /proc/version 2>/dev/null; then
+    sudo rm -f "$BINDIR/niente"
+    sudo tee "$BINDIR/niente" >/dev/null << 'EOF'
+#!/usr/bin/env bash
+if command -v wezterm >/dev/null 2>&1; then
+  nohup wezterm --config-file "$HOME/.niente.lua" start --class niente -- niente4.sh "$@" >/dev/null 2>&1 &
+else
+  exec niente4.sh "$@"
+fi
+EOF
+    sudo chmod +x "$BINDIR/niente"
+  fi
 
   
   # 4. Call nenoscheck.sh and get packages installed
@@ -601,9 +615,9 @@ config.color_schemes = { [cursorname] = cursorscheme }
 config.color_scheme = cursorname
 return config
 EOF
-  # Under WSL (Linux on Windows), WezTerm needs the WebGpu front end, no Wayland switch and no title bar
+  # Under WSL (Linux on Windows), WezTerm needs the WebGpu front end and no Wayland switch (the title bar stays, so windows can be moved)
   if grep -qi microsoft /proc/version 2>/dev/null; then
-    sed -i -e '/^config.enable_wayland = false/d' -e 's/^--config.front_end = "WebGpu"/config.front_end = "WebGpu"/' -e 's/^config.window_decorations = "TITLE | RESIZE"/config.window_decorations = "RESIZE"/' "$HOME/.niente.lua"
+    sed -i -e '/^config.enable_wayland = false/d' -e 's/^--config.front_end = "WebGpu"/config.front_end = "WebGpu"/' "$HOME/.niente.lua"
   fi
   fi
     
