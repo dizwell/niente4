@@ -238,7 +238,7 @@ case $OSFAMILY in
     sudo xbps-install -Sfy dialog > /dev/null 2>&1
 
     # Define what's required    
-    packages=(bc coreutils curl dialog fd sqlite wezterm xdg-utils)
+    packages=(bc coreutils curl dialog fd mesa-dri sqlite wezterm xdg-utils)
     total=${#packages[@]}
     count=0
 
