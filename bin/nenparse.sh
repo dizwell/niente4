@@ -101,7 +101,7 @@ BROWSER=\"\"
 LOGOSIZE=110
 LOGOPOS=0
 WEZTHEME=\"Wild Cherry (Gogh)\"
-WEZFNTSZ=12
+WEZFNTSZ=13
 DIATHEME=\"standard\"
 
 # Database Parameters

@@ -34,7 +34,7 @@ if [[ -f "$CONFFILE" ]]; then
   conflogosize=$(conf_text LOGOSIZE); if [[ -z $conflogosize ]]; then conflogosize=110; elif [[ $conflogosize == *"x"* ]]; then conflogosize=$(echo "$conflogosize" | awk -Fx '{print $1}'); fi
   conflogopos=$(conf_text LOGOPOS); if [[ -z $conflogopos ]]; then conflogopos=0; fi  
   confweztheme=$(conf_text WEZTHEME); if [[ -z $confweztheme ]]; then confweztheme="Wild Cherry (Gogh)"; fi
-  confwezfntsz=$(conf_text WEZFNTSZ); if [[ -z $confwezfntsz ]]; then confwezfntsz=12; fi
+  confwezfntsz=$(conf_text WEZFNTSZ); if [[ -z $confwezfntsz ]]; then confwezfntsz=13; fi
   confdiatheme=$(conf_text DIATHEME); if [[ -z $confdiatheme ]]; then confdiatheme="standard"; fi
 fi
 
@@ -92,7 +92,7 @@ CONFNBITS="${reptparams[5]}"; if [[ -z "$CONFNBITS" ]]; then CONFNBITS=yes; fi
 CONFWEZTHEME="${progparams[6]}"; CONFWEZTHEME="${CONFWEZTHEME//\"/}"        # WezTerm colour scheme: no double quotes, as it's written in quotes
   if [[ -z $CONFWEZTHEME ]]; then CONFWEZTHEME="Wild Cherry (Gogh)"; fi
 CONFWEZFNTSZ="${progparams[7]}"
-  if [[ $CONFWEZFNTSZ =~ ^[0-9]+$ ]] && (( 10#$CONFWEZFNTSZ >= 8 && 10#$CONFWEZFNTSZ <= 32 )); then CONFWEZFNTSZ=$((10#$CONFWEZFNTSZ)); else CONFWEZFNTSZ=12; fi   # 8 to 32 points: default 12
+  if [[ $CONFWEZFNTSZ =~ ^[0-9]+$ ]] && (( 10#$CONFWEZFNTSZ >= 8 && 10#$CONFWEZFNTSZ <= 32 )); then CONFWEZFNTSZ=$((10#$CONFWEZFNTSZ)); else CONFWEZFNTSZ=13; fi   # 8 to 32 points: default 13
 
 CONFDIATHEME="${progparams[8]}"
 # Make sure CONFDIATHEME is one of standard, red, green, yellow or magenta. If not, it's standard
