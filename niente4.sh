@@ -245,7 +245,7 @@ source "$CONFDIR/bin/nennodb.sh" folder
 if [[ $PICKED -ne 1 ]]; then return 1; fi
 local CONFMUSIC FOUND=0 LINE
 CONFMUSIC=$( . "$CONFDIR/txt/niente.conf" >/dev/null 2>&1; printf '%s' "$MUSICDIR" )
-if [[ -n $CONFMUSIC && -d $CONFMUSIC && -n $(find "$CONFMUSIC" -type f -name "*.flac" -print -quit 2>/dev/null) ]]; then return 0; fi
+if [[ -n $CONFMUSIC && -d $CONFMUSIC && -n $(find "$CONFMUSIC" -type f -name "*.flac" ! -name '._*' -print -quit 2>/dev/null) ]]; then return 0; fi
 if [[ ! -f "$CONFDIR/txt/niente.conf" || $MUSICDIR == *[\"\$\\\`]* ]]; then return 0; fi   # A name the configuration can't hold stays session-only
 cp "$CONFDIR/txt/niente.conf" "$CONFDIR/txt/niente.conf-$(date +%F-%T).bkp"
 BKPS=("$CONFDIR/txt"/niente.conf-*.bkp)
@@ -273,7 +273,7 @@ rm -f "$CONFDIR/txt/fsalbums.txt" "$CONFDIR/txt/fsalbums-sorted.txt" >/dev/null 
 if [[ "$FDPROG" == "fd" ]]; then
   fd -j $THREADS -t f -e flac . "$MUSICDIR" >> "$CONFDIR/txt/fsalbums.txt" & spinner $!
 else
-  find "$MUSICDIR" -name "*.flac" >> "$CONFDIR/txt/fsalbums.txt" & spinner $!
+  find "$MUSICDIR" -name "*.flac" ! -name '._*' >> "$CONFDIR/txt/fsalbums.txt" & spinner $!
 fi
 sort "$CONFDIR/txt/fsalbums.txt" | uniq > "$CONFDIR/txt/fsalbums-sorted.txt"
 sqlite3 "$CONFDIR/db/$DBNAME.db" "delete from loadfiles" .exit > /dev/null 2>&1

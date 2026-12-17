@@ -73,7 +73,7 @@ if ! [[ -z "$DBNAME" ]]; then
     if [[ $exitStatus -eq 1 ]] || [[ $exitStatus -eq 255 ]]; then break; fi      # Cancel or Esc: the current music folder stays as it is
     NEWDIR="${NEWDIR%/}"; [[ -z $NEWDIR ]] && NEWDIR="/"
     # Check the folder actually chosen, and everything below it, stopping at the first FLAC found (quick, even on a big share)
-    if [[ -d $NEWDIR && -n $(find "$NEWDIR" -type f -name "*.flac" -print -quit 2>/dev/null) ]]; then
+    if [[ -d $NEWDIR && -n $(find "$NEWDIR" -type f -name "*.flac" ! -name '._*' -print -quit 2>/dev/null) ]]; then
       MUSICDIR="$NEWDIR"
       PICKED=1
       break
