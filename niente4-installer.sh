@@ -633,7 +633,7 @@ EOF
   case "$(uname -s)" in Darwin) EXPLAT="macos" ;; Linux) EXPLAT="linux" ;; *) EXPLAT="unknown" ;; esac
   case "$(uname -m)" in arm64|aarch64) EXARCH="arm64" ;; x86_64) EXARCH="x86_64" ;; *) EXARCH="unknown" ;; esac
   if command -v sqlite3 >/dev/null 2>&1; then SQLITEOK=1; else SQLITEOK=0; fi                       # Niente's databases
-  if [[ -x "$NEWCONF/exec/metaflac-$EXPLAT-$EXARCH" && -x "$NEWCONF/exec/ffmpeg-$EXPLAT-$EXARCH" ]]; then CHECKOK=1; else CHECKOK=0; fi   # Integrity and volume checks for this computer
+  if "$NEWCONF/exec/metaflac-$EXPLAT-$EXARCH" --version >/dev/null 2>&1 && "$NEWCONF/exec/ffmpeg-$EXPLAT-$EXARCH" -version >/dev/null 2>&1; then CHECKOK=1; else CHECKOK=0; fi   # Integrity and volume checks: both programs actually run on this computer, not just present (N4)
   if [[ -x "$NEWCONF/exec/img2sixel-$EXPLAT-$EXARCH" && -x "$NEWCONF/exec/magick-$EXPLAT-$EXARCH" ]]; then SIXELOK=1; else SIXELOK=0; fi  # Logo display for this computer
 
   DIALOGTEXT="\nThe Niente installation has now completed. Its current status is as follows:"
