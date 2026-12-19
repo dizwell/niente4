@@ -7,7 +7,7 @@
 # https://bbritten.com/softwares/niente/niente
 #
 # Copyright © H. Rogers 2019-2026
-# Version 4.10 - November 28th 2026 (??)
+# Version 4.11 - December 19th 2026
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -38,11 +38,13 @@
 #       menus and colour-picker capability                             28.03.26
 # 4.10  Significant code changes, bug fixes, feature enhancements and 
 #       a new code source at Git Hub                                   28.11.26
+# 4.11  More efficient menuing, colour enhancements, font improvements,
+#       helper programs improved                                       19.12.26
 # ==============================================================================================================
 # If the folder Niente was started from no longer exists (moved or deleted since the Terminal was in it), start in the home folder instead
 if [[ ! -d $PWD ]]; then cd "$HOME" 2>/dev/null || exit 1; fi
 PROGFILE="${BASH_SOURCE[0]}"                      # This script's own path (a symlink such as /usr/local/bin/niente is fine)
-if ! sed -n '10p' "$PROGFILE" | grep -q '?'; then PROGBETA="no"; PROGVERSION="4.10"; else PROGBETA="yes"; fi
+if ! sed -n '10p' "$PROGFILE" | grep -q '?'; then PROGBETA="no"; PROGVERSION="4.11"; else PROGBETA="yes"; fi
 echo -ne "\033]0;Niente: The Music Integrity Manager\007"
 CONFDIR="$HOME/.local/share/niente4"  OLDIFS=$IFS  NODIALOG=0
 if [[ $PROGBETA == "yes" ]]; then
@@ -53,7 +55,7 @@ if [[ $PROGBETA == "yes" ]]; then
   else
     BETADATE=$(grep -m1 '^INSTDATE=' "$CONFDIR/txt/installedversion.txt" 2>/dev/null | sed 's/^INSTDATE="..\(..\)-\(..\)-\(..\).*/\1\2\3/')
   fi
-  if [[ $BETADATE =~ ^[0-9]{6}$ ]]; then PROGVERSION="4.10-$BETADATE"; else PROGVERSION="4.10-beta"; fi
+  if [[ $BETADATE =~ ^[0-9]{6}$ ]]; then PROGVERSION="4.11-$BETADATE"; else PROGVERSION="4.11-beta"; fi
 fi
 
 # SQL giving the folder part of a FILENAME (everything before its last '/'): volume boosts are judged folder by folder,
