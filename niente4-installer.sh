@@ -204,11 +204,11 @@ for f in "${components[@]}"; do
   echo $percent
   sleep 0.1
 done
-) | dialog --title " Installing Niente Binary Components " --gauge "\\n\\nDownloading Niente's own software components: this might take some time..." 12 70
+) | dialog --backtitle "Niente Software Install" --title " Installing Niente Binary Components " --gauge "\\n\\nDownloading Niente's own software components: this might take some time..." 12 70
 
 download_status=${PIPESTATUS[0]}
 if [[ $download_status -ne 0 ]]; then
-  dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+  dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
   exit 1
 fi
 
@@ -233,11 +233,11 @@ for f in "${components[@]}"; do
   echo $percent
   sleep 0.1
 done
-) | dialog --title " Installing Niente Executables " --gauge "\\n\\nDownloading the external programs Niente depends on: not long to wait now..." 12 70
+) | dialog --backtitle "Niente Software Install" --title " Installing Niente Executables " --gauge "\\n\\nDownloading the external programs Niente depends on: not long to wait now..." 12 70
 
 download_status=${PIPESTATUS[0]}
 if [[ $download_status -ne 0 ]]; then
-  dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+  dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
   exit 1
 fi
 
@@ -264,11 +264,11 @@ for f in "${components[@]}"; do
   echo $percent
   sleep 0.1
 done
-) | dialog --title " Installing Niente Art Components " --gauge "\\n\\nNow downloading some other Niente bits and pieces: it will all be over soon..." 12 70
+) | dialog --backtitle "Niente Software Install" --title " Installing Niente Art Components " --gauge "\\n\\nNow downloading some other Niente bits and pieces: it will all be over soon..." 12 70
 
 download_status=${PIPESTATUS[0]}
 if [[ $download_status -ne 0 ]]; then
-  dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+  dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
   exit 1
 fi
 
@@ -284,7 +284,7 @@ if [[ $OS == "DARWIN" ]]; then
     sleep 1
   done
   if [[ $downloaded -eq 0 ]]; then
-    dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+    dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
     rm -f "$NEWCONF/niente4.sh"
     exit 1
   fi
@@ -300,7 +300,7 @@ else
     sleep 1
   done
   if [[ $downloaded -eq 0 ]]; then
-    dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+    dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
     rm -f "$NEWCONF/niente4.sh"
     exit 1
   fi
@@ -393,7 +393,7 @@ EOF
 fi
 
 # Confirmation when concluded
-dialog --title " Software Components Completed " --msgbox "\\n\\nAll Niente's components have now been installed successfully.\\n\\nPress OK to see an installation summary report." 12 70
+dialog --backtitle "Niente Software Install" --title " Software Components Completed " --msgbox "\\n\\nAll Niente's components have now been installed successfully.\\n\\nPress OK to see an installation summary report." 12 70
 tput civis                       # No blinking cursor while the installation summary is being prepared
 }
 
@@ -522,7 +522,7 @@ EOF
   # -----------------------------------------------------
   YPOS=$((YPOS+1)); tput cup $YPOS 1;
   if ! fetch_file "$REMOTESOURCE/bin/nenoscheck.sh" "$NEWCONF/bin/nenoscheck.sh" || [[ $(head -c2 "$NEWCONF/bin/nenoscheck.sh") != '#!' ]]; then
-    dialog --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
+    dialog --backtitle "Niente Software Install - Failure" --title " Download Failed " --msgbox "A Niente component could not be downloaded after five attempts.\n\nInstallation aborted." 10 70
     exit 1
   fi
   source "$NEWCONF/bin/nenoscheck.sh" install        # Triggers a check of software dependencies and *fixes* them

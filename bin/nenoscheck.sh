@@ -174,8 +174,8 @@ local LIST pkg count total
 [[ -s $FAILEDPKGS ]] || return 1
 while [[ -s $FAILEDPKGS ]]; do
   LIST=$(sort -u "$FAILEDPKGS" | tr '\n' ' ')
-  if ! dialog --title " Some Software Could Not Be Installed " --yes-label " Try again " --no-label " No, carry on " --yesno "\\n\\nThese packages could not be installed:\\n\\n  $LIST\\n\\nThis is often because another program was installing software at the same time. Would you like me to try installing these packages again?" 16 80; then
-    dialog --title " Some Software Could Not Be Installed " --msgbox "\\n\\nThese packages are still not installed:\\n\\n  $LIST\\n\\nNiente may not work fully until you install them yourself with your package manager. Details are in Niente's txt/install-log.txt.\\n\\nClick OK to proceed." 16 80
+  if ! dialog --backtitle "Niente Software Install - Failure" --title " Some Software Could Not Be Installed " --yes-label " Try again " --no-label " No, carry on " --yesno "\\n\\nThese packages could not be installed:\\n\\n  $LIST\\n\\nThis is often because another program was installing software at the same time. Would you like me to try installing these packages again?" 16 80; then
+    dialog --backtitle "Niente Software Install - Failure" --title " Some Software Could Not Be Installed " --msgbox "\\n\\nThese packages are still not installed:\\n\\n  $LIST\\n\\nNiente may not work fully until you install them yourself with your package manager. Details are in Niente's txt/install-log.txt.\\n\\nClick OK to proceed." 16 80
     return 0
   fi
   sort -u "$FAILEDPKGS" > "$FAILEDPKGS.retry"; rm -f "$FAILEDPKGS"
@@ -183,7 +183,7 @@ while [[ -s $FAILEDPKGS ]]; do
   while read -r pkg; do
     count=$((count+1)); echo $((count * 100 / total))
     install_one_pkg "$pkg" || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
-  done < "$FAILEDPKGS.retry" | dialog --title " Trying Those Packages Again " --gauge "\\n\\nEach may wait up to five minutes if another program is installing software..." 12 70
+  done < "$FAILEDPKGS.retry" | dialog --backtitle "Niente Software Install" --title " Trying Those Packages Again " --gauge "\\n\\nEach may wait up to five minutes if another program is installing software..." 12 70
   rm -f "$FAILEDPKGS.retry"
 done
 return 1
@@ -252,12 +252,12 @@ case $OSFAMILY in
       sudo xbps-install -Sf -y "$pkg" >> "$CONFDIR/txt/install-log.txt" 2>&1 || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
 	
 	
 	
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum  FDPROG=fd
   ;;
@@ -344,10 +344,10 @@ case $OSFAMILY in
       sudo apt -o DPkg::Lock::Timeout=300 -y install "$pkg" >> "$CONFDIR/txt/install-log.txt" 2>&1 || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
     
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum  FDPROG=fdfind
   ;;
@@ -390,10 +390,10 @@ case $OSFAMILY in
       sudo apt -o DPkg::Lock::Timeout=300 -y install "$pkg" >> "$CONFDIR/txt/install-log.txt" 2>&1 || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
     
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum  FDPROG=fdfind
   ;;  
@@ -436,10 +436,10 @@ case $OSFAMILY in
       sudo apt -o DPkg::Lock::Timeout=300 -y install "$pkg" >> "$CONFDIR/txt/install-log.txt" 2>&1 || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
     
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum  FDPROG=fdfind
   ;; 
@@ -480,10 +480,10 @@ case $OSFAMILY in
       dnf_retry -y install "$pkg" --allowerasing || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
     
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum  FDPROG=fd
   ;;
@@ -530,10 +530,10 @@ case $OSFAMILY in
       dnf_retry -y install "$pkg" --allowerasing || pkg_installed "$pkg" || echo "$pkg" >> "$FAILEDPKGS"
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
 
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=sed  DATEPROG=date  MD5PROG=md5sum FDPROG=fd
   ;;  
@@ -631,11 +631,11 @@ case $OSFAMILY in
       
       sleep 0.1
     done
-    ) | dialog --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
+    ) | dialog --backtitle "Niente Software Install" --title " Installing Niente's Software Dependencies " --gauge "\\n\\nInstallation may take some time. Please be patient..." 12 70
     tput cup 24 4
     
     # Confirmation when concluded
-    report_failed_pkgs || dialog --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
+    report_failed_pkgs || dialog --backtitle "Niente Software Install" --title " Software Dependencies Installation Completed " --msgbox "\\n\\nAll Niente's software dependencies have been installed.\\n\\nClick OK to proceed." 12 70
   fi
   GREPPROG=grep  SEDPROG=gsed  DATEPROG=gdate  MD5PROG=md5sum  FDPROG=fd
   ;;  
