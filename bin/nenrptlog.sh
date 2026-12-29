@@ -156,7 +156,7 @@ BADPERCOM_COUNT=$(sqlite3 "$CONFDIR/db/$DBNAME.db" <<<"select count(*) from trac
 BADPERCOM_SQL="select rtrim(filename, replace(filename, '/', '')) as 'Folder Name', replace(filename, rtrim(filename, replace(filename, '/', '')), '') as 'File Name', comment, performer from tracks where not instr(comment, performer) order by 1,2"
 
 REPORT_DATE=$(date "+%a %d %b %Y %H:%M:%S %Z")
-REPORT_TITLE="FLACs whose COMMENT tag doesn't contain their PERFORMER tag"
+REPORT_TITLE="FLACs whose COMMENT tag does not contain their PERFORMER tag"
 REPORT_ALLCLEAR="\nThere are no known examples of FLACs whose COMMENT tag doesn't include a mention of the PERFORMER tag value somewhere within itself.\\n\\nPress OK to continue."
 
 if [[ $BADPERCOM_COUNT -eq 0 ]]; then
